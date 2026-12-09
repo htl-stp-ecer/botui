@@ -133,7 +133,7 @@ class _CalibBoardTile extends ConsumerWidget {
       state: status.boardConnected
           ? CalibSensorState.ok
           : CalibSensorState.unavailable,
-      detail: status.boardConnected ? status.port : 'USB-C not connected',
+      detail: status.boardConnected ? status.port : null,
       onPressed: () => context.push(AppRoutes.calibBoard),
     );
   }

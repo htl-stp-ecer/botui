@@ -93,11 +93,11 @@ class _CalibPaaCalibrationScreenState
 
   void _subscribe(TransportService transport) {
     _accXSub = transport
-        .subscribeAs<ScalarI32T>(channels.hardware.calibBoard.paa.state.accX, ScalarI32T.decode,
+        .subscribeAs<ScalarI32T>(channels.calibBoard.paa.state.accX, ScalarI32T.decode,
             throttle: kUiSensorSampleRate)
         .listen((d) => _onAcc(_SensorAxis.dx, d.value.value));
     _accYSub = transport
-        .subscribeAs<ScalarI32T>(channels.hardware.calibBoard.paa.state.accY, ScalarI32T.decode,
+        .subscribeAs<ScalarI32T>(channels.calibBoard.paa.state.accY, ScalarI32T.decode,
             throttle: kUiSensorSampleRate)
         .listen((d) => _onAcc(_SensorAxis.dy, d.value.value));
   }

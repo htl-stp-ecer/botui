@@ -143,15 +143,15 @@ class _CalibPaaOffsetScreenState extends ConsumerState<CalibPaaOffsetScreen> {
     if (_posXSub != null) return;
     final t = ref.read(transportServiceProvider);
     _posXSub = t
-        .subscribeAs<ScalarFT>(channels.hardware.calibBoard.odom.state.posX, ScalarFT.decode,
+        .subscribeAs<ScalarFT>(channels.calibBoard.odom.state.posX, ScalarFT.decode,
             throttle: kUiSensorSampleRate)
         .listen((d) => _onPos(x: d.value.value));
     _posYSub = t
-        .subscribeAs<ScalarFT>(channels.hardware.calibBoard.odom.state.posY, ScalarFT.decode,
+        .subscribeAs<ScalarFT>(channels.calibBoard.odom.state.posY, ScalarFT.decode,
             throttle: kUiSensorSampleRate)
         .listen((d) => _onPos(y: d.value.value));
     _headingSub = t
-        .subscribeAs<ScalarFT>(channels.hardware.calibBoard.odom.state.heading, ScalarFT.decode,
+        .subscribeAs<ScalarFT>(channels.calibBoard.odom.state.heading, ScalarFT.decode,
             throttle: kUiSensorSampleRate)
         .listen((d) => _onHeading(d.value.value));
   }
